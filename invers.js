@@ -36,9 +36,13 @@ function invers(matrix) {
     };
 }
 
-const inputMatrix = [[2, 2], [3, 1]];
-const result = invers(inputMatrix);
+if (require.main === module) {
+    const inputMatrix = [[2, 2], [3, 1]];
+    const result = invers(inputMatrix);
 
-console.log("INVERS NYA ADALAH", result.inversMatriks);
-console.log("ADJOIN NYA ADALAH", result.adjoin);
-console.log("DETERMINAN NYA ADALAH", result.determinan);
+    console.log("INVERS NYA ADALAH", result.inversMatriks);
+    console.log("ADJOIN NYA ADALAH", result.adjoin);
+    console.log("DETERMINAN NYA ADALAH", result.determinan);
+}
+
+module.exports = invers;
