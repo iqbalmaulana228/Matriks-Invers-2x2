@@ -23,6 +23,7 @@ ad - bc
 
 ```bash
 node invers.js
+node --test
 ```
 
-Contoh matriks yang digunakan saat ini adalah `[[2, 2], [3, 1]]`. Program menolak input yang bukan matriks 2×2 berisi angka finite dan mengembalikan pesan ketika determinan bernilai nol.
+Contoh matriks yang digunakan saat ini adalah `[[2, 2], [3, 1]]`. Program menolak input yang bukan matriks 2×2 berisi angka finite dan mengembalikan pesan ketika determinan bernilai nol. Pengujian memakai test runner bawaan Node.js.
