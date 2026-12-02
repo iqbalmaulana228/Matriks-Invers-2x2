@@ -1,41 +1,44 @@
-// Program mencari Invers Matriks
+// Menghitung invers matriks 2x2.
 function invers(matrix) {
-    var a = matrix[0][0];
-    var b = matrix[0][1];
-    var c = matrix[1][0];
-    var d = matrix[1][1];
+    const isValidMatrix =
+        Array.isArray(matrix) &&
+        matrix.length === 2 &&
+        matrix.every(row =>
+            Array.isArray(row) &&
+            row.length === 2 &&
+            row.every(value => typeof value === "number" && Number.isFinite(value))
+        );
 
-    // Adjoint
-    let adjoin = [[d, -b], [-c, a]];
+    if (!isValidMatrix) {
+        throw new TypeError("Input must be a 2x2 matrix containing finite numbers.");
+    }
 
-    // Determinant
-    let determinan = a * d - b * c;
+    const [[a, b], [c, d]] = matrix;
+    const adjoin = [[d, -b], [-c, a]];
+    const determinan = a * d - b * c;
 
-    // Check if the matrix is invertible (determinant is not 0)
     if (determinan === 0) {
         return {
             inversMatriks: "Matrix is not invertible, determinant is 0",
-            adjoin: adjoin,
-            determinan: determinan
+            adjoin,
+            determinan
         };
     }
 
-    // Inverse
-    const inverseMatrix = [
-        [determinan * d, determinan * -b],
-        [determinan * -c, determinan * a]
-    ];
+    const inverseMatrix = adjoin.map(row =>
+        row.map(value => value / determinan)
+    );
 
     return {
         inversMatriks: inverseMatrix,
-        adjoin: adjoin,
-        determinan: determinan
+        adjoin,
+        determinan
     };
 }
 
 const inputMatrix = [[2, 2], [3, 1]];
 const result = invers(inputMatrix);
 
-console.log("INVERS NYA ADALAH " + result.inversMatriks);
-console.log("ADJOIN NYA ADALAH " + result.adjoin);
-console.log("DETERMINAN NYA ADALAH " + result.determinan);
+console.log("INVERS NYA ADALAH", result.inversMatriks);
+console.log("ADJOIN NYA ADALAH", result.adjoin);
+console.log("DETERMINAN NYA ADALAH", result.determinan);
